@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SKYLANTERN AIRMAIL — Archipelago Flight</title>
+<meta name="description" content="Deliver the mail across a golden-hour archipelago: 12 routes, 4 modes, 3 aircraft, 24 badges. Thread the lantern rings, drop rescue crates in the storm, grease the landing.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #0d2233; touch-action: none; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  #game {
+    display: block; position: fixed; inset: 0; width: 100%; height: 100%;
+    touch-action: none; cursor: crosshair;
+  }
+  #test-results { display: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Skylantern Airmail flight game"></canvas>
+<pre id="test-results"></pre>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
