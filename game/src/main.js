@@ -16,6 +16,10 @@ import {
 import { hitButton, InputController, touchButtons } from './input-touch.js';
 import { AudioEngine } from './audio-engine.js';
 import { ACHIEVEMENTS, loadLog, recordFlight } from './pilot-log.js';
+import {
+  drawBursts, drawCoachChips, drawCoverStory, drawDebriefLanterns,
+  drawGoldenGrade, spawnRingBurst, stepBursts,
+} from './story-polish.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -132,6 +136,7 @@ function onRingResult(result) {
     } else {
       popup(`◎ RING ${game.ringsDone}/${game.mission.rings.length} +500`);
     }
+    spawnRingBurst(game, result.centre);
     game.audio.ringChime(result.centre);
   } else {
     ring.missed = true;
@@ -352,6 +357,7 @@ function updateFlying(dt, inputOverride = null) {
   updatePackages(dt);
   for (const pop of game.popups) pop.age += dt;
   game.popups = game.popups.filter((p) => p.age < p.life);
+  stepBursts(game, dt);
 
   // Bookkeeping for badges and warnings.
   const altFt = plane.y * 3.28084;
@@ -472,6 +478,7 @@ function render() {
     return;
   }
   drawWorld(ctx, game, W, H);
+  drawGoldenGrade(ctx, W, H, game.shotMode === 'cover' ? 1.25 : 1);
   if (game.view === 'cockpit' && (game.state === 'flying' || game.state === 'paused')) {
     drawCockpitNose(ctx, game.plane, W, H);
     drawRain(ctx, W, H, game.weather, game.time);
@@ -480,12 +487,20 @@ function render() {
     drawRain(ctx, W, H, game.weather, game.time);
     drawAircraftChase(ctx, game.plane, W, H, game.time);
   }
+  drawBursts(ctx, game, W, H);
   if (game.state === 'menu') drawMenu(ctx, game, W, H);
   else if (game.state === 'flying' || game.state === 'paused') {
     drawHud(ctx, game, W, H);
-    if (game.shotMode === 'cover') drawCoverTitle(ctx, W, H);
+    drawCoachChips(ctx, game, W, H);
+    if (game.shotMode === 'cover') {
+      drawCoverTitle(ctx, W, H);
+      drawCoverStory(ctx, W, H);
+    }
     if (game.state === 'paused') drawPause(ctx, game, W, H);
-  } else if (game.state === 'debrief') drawDebrief(ctx, game, W, H);
+  } else if (game.state === 'debrief') {
+    drawDebrief(ctx, game, W, H);
+    drawDebriefLanterns(ctx, game, W, H);
+  }
   else if (game.state === 'tutorial') drawTutorial(ctx, game, W, H);
 }
 
@@ -503,11 +518,11 @@ function poseShot(kind) {
     const h = rad(ring.heading);
     // Offset left of the ring axis so the lantern ring frames beside the nose,
     // not hidden behind the fuselage and objective banner.
-    game.plane.x = ring.x - Math.sin(h) * 560 - Math.cos(h) * 175;
-    game.plane.z = ring.z - Math.cos(h) * 560 + Math.sin(h) * 175;
-    game.plane.y = ring.y - 42;
+    game.plane.x = ring.x - Math.sin(h) * 430 - Math.cos(h) * 215;
+    game.plane.z = ring.z - Math.cos(h) * 430 + Math.sin(h) * 215;
+    game.plane.y = ring.y - 30;
     game.plane.heading = ring.heading;
-    game.plane.roll = -9;
+    game.plane.roll = -16;
     game.plane.pitch = 2;
     game.plane.speedKt = 96;
     game.plane.throttle = 0.78;

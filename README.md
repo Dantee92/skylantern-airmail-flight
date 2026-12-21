@@ -36,6 +36,13 @@ objective banner always tell you the next job — *RING 3/8 → PULAU API* — w
 distance, turn cue, compass strip and minimap. Stall too slow, run the tank
 dry and glide, or come in hot and sideways: every ending has a readable cause.
 
+First flight? Coach chips along the bottom teach the controls in context —
+throttle, bank-to-turn, the ring banner, gear and flaps for landing — then
+fade away. Thread a ring and it bursts into paper-lantern sparks; grease the
+landing and the archipelago answers with rising lanterns over your debrief.
+The whole game is graded in warm golden-hour light, sun glow and drifting
+lanterns included, so the next ring always pops against sea and sky.
+
 ## Modes
 
 - **✉ Campaign Routes** — 12 mail routes island to island, calm dawns to storm fronts, stars and a pilot logbook that persists.
